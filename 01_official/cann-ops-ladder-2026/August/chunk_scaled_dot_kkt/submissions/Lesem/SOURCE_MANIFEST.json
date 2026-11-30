@@ -1,0 +1,15 @@
+{
+  "source": "best_chunk_scaled_dot_kkt_real",
+  "scope": "op_host and op_kernel copied byte-for-byte; build harness and examples from open_source_release; obsolete UT templates excluded",
+  "sha256": {
+    "op_host/CMakeLists.txt": "ea0a63ec374339cbef38570b5666cc5b6ab592ea9ba5560ceb80f19dc8e86a53",
+    "op_host/chunk_scaled_dot_kkt_def.cpp": "4022fc2156af3c2530fa86e6aa7219409ef064446518b5d5779e0df80776cab8",
+    "op_host/chunk_scaled_dot_kkt_infershape.cpp": "b9fbec56d12493b8fef64c3c3975210fa24fc5c6905bca27385c5c707e07e79f",
+    "op_host/chunk_scaled_dot_kkt_tiling.cpp": "a0a3e782272d756bb173ef03ec6f2b42a7e18e6c476b7dd1ccd5569834474e36",
+    "op_kernel/CMakeLists.txt": "803fb189cb5bb83c1003e43e7df99db42fc838fa53ea8f0fce9dc6ccd3561d6b",
+    "op_kernel/chunk_scaled_dot_kkt.cpp": "62de46e20614526dde935f773abd04cdb4343dbe8309be59b8625fc562ec5022",
+    "op_kernel/chunk_scaled_dot_kkt.h": "95dea0ca4ee641041b86cf3e59ce301f5352d000d29c6db155e6ff12934123b0",
+    "op_kernel/chunk_scaled_dot_kkt_tiling_data.h": "8d5808c1e7b02d11af3572d9d508aea2fb2915ed2308e45725303c980e48b6ee",
+    "op_kernel/chunk_scaled_dot_kkt_tiling_key.h": "f591d7000e76cf3c8bc682736cd72e86feca0b9b7fadcf07ad9d455e4b5844b2"
+  }
+}
