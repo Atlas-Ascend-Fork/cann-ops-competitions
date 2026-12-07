@@ -1,0 +1,46 @@
+/*!
+ * \file top_k_tiling_key.h
+ * \brief Tiling 模板参数定义
+ */
+
+#ifndef __TOPK_TILING_KEY_H__
+#define __TOPK_TILING_KEY_H__
+
+#include "ascendc/host_api/tiling/template_argument.h"
+
+#define TOPK_TPL_SCH_MODE_0 0
+#define TOPK_TPL_SCH_MODE_1 1
+#define TOPK_TPL_SCH_MODE_2 2
+#define TOPK_TPL_SCH_MODE_3 3
+#define TOPK_TPL_SCH_MODE_4 4
+#define TOPK_TPL_SCH_MODE_5 5
+#define TOPK_TPL_SCH_MODE_6 6
+#define TOPK_TPL_SCH_MODE_7 7
+#define TOPK_TPL_SCH_MODE_8 8
+#define TOPK_TPL_SCH_MODE_9 9
+#define TOPK_TPL_SCH_MODE_10 10
+#define TOPK_TPL_SCH_MODE_11 11
+
+ASCENDC_TPL_ARGS_DECL(
+    TopK,
+    ASCENDC_TPL_UINT_DECL(schMode, 4, ASCENDC_TPL_UI_LIST, TOPK_TPL_SCH_MODE_0,
+        TOPK_TPL_SCH_MODE_1,
+        TOPK_TPL_SCH_MODE_2,
+        TOPK_TPL_SCH_MODE_3,
+        TOPK_TPL_SCH_MODE_4,
+        TOPK_TPL_SCH_MODE_5,
+        TOPK_TPL_SCH_MODE_6,
+        TOPK_TPL_SCH_MODE_7,
+        TOPK_TPL_SCH_MODE_8,
+        TOPK_TPL_SCH_MODE_9,
+        TOPK_TPL_SCH_MODE_10,
+        TOPK_TPL_SCH_MODE_11));
+
+ASCENDC_TPL_SEL(ASCENDC_TPL_ARGS_SEL(
+    ASCENDC_TPL_UINT_SEL(schMode, ASCENDC_TPL_UI_LIST, TOPK_TPL_SCH_MODE_0, TOPK_TPL_SCH_MODE_1,
+        TOPK_TPL_SCH_MODE_2, TOPK_TPL_SCH_MODE_3, TOPK_TPL_SCH_MODE_4,
+        TOPK_TPL_SCH_MODE_5, TOPK_TPL_SCH_MODE_6, TOPK_TPL_SCH_MODE_7,
+        TOPK_TPL_SCH_MODE_8, TOPK_TPL_SCH_MODE_9, TOPK_TPL_SCH_MODE_10,
+        TOPK_TPL_SCH_MODE_11)));
+
+#endif
