@@ -225,9 +225,9 @@ FACTORIES = {
     "knn":               lambda d, k, dt, dev: _knn(d, k, dt, dev),
     "nearest":           lambda Nx, Ny, F, dt, dev: _nearest(Nx, Ny, F, dt, dev),
     "random_walk":       lambda E, wl, S, n, dt, dev: _random_walk(E, wl, S, n, dt, dev),
-    "scatter":           lambda N, C, seg, dt, dev: _scatter(N, C, seg, args.reduce, dt, dev),
-    "segment_coo":       lambda N, ns, dt, dev: _segment_coo(N, ns, args.reduce, dt, dev),
-    "segment_csr":       lambda N, ns, dt, dev: _segment_csr(N, ns, args.reduce, dt, dev),
+    "scatter":           lambda N, C, seg, reduce, dt, dev: _scatter(N, C, seg, reduce, dt, dev),
+    "segment_coo":       lambda N, ns, reduce, dt, dev: _segment_coo(N, ns, reduce, dt, dev),
+    "segment_csr":       lambda N, ns, reduce, dt, dev: _segment_csr(N, ns, reduce, dt, dev),
     "graclus_cluster":    lambda V, E, _, dev: _graclus_cluster(V, E, _, dev),
 }
 
@@ -278,7 +278,12 @@ def main():
             for dtype in dtypes:
                 try:
                     if factory is not None and dtype is not None:
-                        tensor_args = factory(*shape_dims, dtype, device)
+                        factory_args = (
+                            (args.reduce,)
+                            if op_name in {"scatter", "segment_coo", "segment_csr"}
+                            else ()
+                        )
+                        tensor_args = factory(*shape_dims, *factory_args, dtype, device)
                     elif factory is not None:
                         tensor_args = factory(*shape_dims, torch.float32, device)
                     else:
