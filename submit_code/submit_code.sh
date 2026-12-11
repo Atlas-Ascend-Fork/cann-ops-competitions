@@ -84,6 +84,11 @@ write_temp_json() {
     chmod 600 "$filepath"
 }
 
+git_with_token() {
+    LC_ALL=C CANN_SUBMIT_GIT_TOKEN="$GC_TOKEN" GIT_ASKPASS="$GIT_ASKPASS_SCRIPT" GIT_TERMINAL_PROMPT=0 \
+        timeout "$GIT_TIMEOUT" git -c credential.helper= -c "http.userAgent=${GIT_UA}" "$@"
+}
+
 # ============================================================
 # Temp dir & cleanup
 # ============================================================
@@ -100,6 +105,16 @@ trap cleanup EXIT
 TMPDIR=$(mktemp -d)
 chmod 700 "$TMPDIR"
 CURL_CONFIG="${TMPDIR}/.curl_config"
+GIT_ASKPASS_SCRIPT="${TMPDIR}/git_askpass.sh"
+cat > "$GIT_ASKPASS_SCRIPT" << 'ASKEOF'
+#!/bin/sh
+case "$1" in
+    *Username*) printf '%s\n' oauth2 ;;
+    *Password*) printf '%s\n' "$CANN_SUBMIT_GIT_TOKEN" ;;
+    *) exit 1 ;;
+esac
+ASKEOF
+chmod 700 "$GIT_ASKPASS_SCRIPT"
 
 for cmd in jq curl python3 git; do
     command -v "$cmd" >/dev/null 2>&1 || error "缺少必要依赖: $cmd，请先安装"
@@ -607,7 +622,6 @@ fi
 
 FORK_PUBLIC_URL="https://gitcode.com/${GC_LOGIN_NAME}/${REPO_NAME}.git"
 UPSTREAM_URL="https://gitcode.com/${REPO_OWNER}/${REPO_NAME}.git"
-FORK_AUTH_URL="https://oauth2:${GC_TOKEN}@gitcode.com/${GC_LOGIN_NAME}/${REPO_NAME}.git"
 
 # ============================================================
 # Step 4: 克隆仓库
@@ -616,8 +630,7 @@ step "克隆仓库"
 
 REPO_DIR="${TMPDIR}/repo"
 info "克隆 fork..."
-timeout "$GIT_TIMEOUT" git -c "http.userAgent=${GIT_UA}" \
-    clone "$FORK_AUTH_URL" "$REPO_DIR" 2>&1 \
+git_with_token clone "$FORK_PUBLIC_URL" "$REPO_DIR" 2>&1 \
     || error "克隆失败或超时，请检查 GitCode 令牌权限和网络"
 git -C "$REPO_DIR" remote set-url origin "$FORK_PUBLIC_URL"
 
@@ -774,8 +787,7 @@ fi
 
 info "推送到 fork..."
 set +e
-PUSH_OUTPUT=$(timeout "$GIT_TIMEOUT" git -c "http.userAgent=${GIT_UA}" \
-    -C "$REPO_DIR" push --force "$FORK_AUTH_URL" "$PR_BRANCH" 2>&1)
+PUSH_OUTPUT=$(git_with_token -C "$REPO_DIR" push --force "$FORK_PUBLIC_URL" "$PR_BRANCH" 2>&1)
 PUSH_RC=$?
 set -e
 if [[ "$PUSH_RC" -ne 0 ]]; then

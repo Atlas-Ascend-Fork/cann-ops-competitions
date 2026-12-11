@@ -57,6 +57,8 @@ https://gitcode.com/cann/cann-ops-competitions/tree/master/03_university/CANN-op
 
 **令牌用户一致性**：令牌所属用户必须与输入的 GitCode 用户名一致，不一致直接退出。
 
+**Git 认证**：clone/push 使用不含凭据的仓库 URL，通过临时 ASKPASS 脚本从子进程环境读取令牌；临时脚本不包含令牌值，退出时统一清理。Git 的命令参数和仓库远端 URL 不包含令牌。现有 API 请求使用的临时 curl 配置仍按原流程清理。
+
 ### Step 2 — 从 CANNJudge 下载算子代码
 
 - 重新登录 CANNJudge（复用 Step 1 的账号）
