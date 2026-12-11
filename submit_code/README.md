@@ -1,4 +1,4 @@
-# submit_to_gitcode.sh
+# submit_code.sh
 
 CANNJudge 算子代码一键提交脚本。
 
@@ -17,8 +17,8 @@ CANNJudge 算子代码一键提交脚本。
 ## 快速开始
 
 ```bash
-chmod +x submit_to_gitcode.sh
-./submit_to_gitcode.sh
+chmod +x submit_code.sh
+./submit_code.sh
 ```
 
 脚本以交互式问答运行，每项输入均带即时验证，输错可重试。
@@ -129,7 +129,7 @@ submissions/{school}_{team}/
 以下模拟南京大学 op-pioneers 队提交 `batch_to_space` 算子：
 
 ```
-$ ./submit_to_gitcode.sh
+$ ./submit_code.sh
 
 ===== 输入并验证信息 =====
 
