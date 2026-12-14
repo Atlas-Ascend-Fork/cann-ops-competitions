@@ -150,7 +150,11 @@ shift 5
 wfmt=$'\n%{http_code}'
 attempt=1; max_retry=${_API_RETRY:-3}; retry_delay=${_API_DELAY:-2}; connect_timeout=${_CONN_TIMEOUT:-15}; max_time=${_API_MAX:-120}
 while true; do
-    result=$(curl -sL --connect-timeout "$connect_timeout" --max-time "$max_time" -w "$wfmt" -X "$method" -K "$curl_config" "$@" "$url" 2>"$stderr_file") || true
+    curl_status=0
+    result=$(curl -sL --connect-timeout "$connect_timeout" --max-time "$max_time" -w "$wfmt" -X "$method" -K "$curl_config" "$@" "$url" 2>"$stderr_file") || curl_status=$?
+    if [[ "$curl_status" -ne 0 && "$method" == "GET" ]]; then
+        result=""
+    fi
     if [[ -n "$result" ]]; then
         http=$(printf '%s\n' "$result" | tail -1)
         if [[ "$http" =~ ^5[0-9][0-9]$ ]] && [[ "$attempt" -lt "$max_retry" ]]; then

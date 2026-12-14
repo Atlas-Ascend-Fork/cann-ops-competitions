@@ -408,3 +408,9 @@ A: 设置环境变量 `EDITOR`（如 `export EDITOR=vim`），脚本将自动打
 
 **Q: API 请求频繁失败？**
 A: 脚本内置 3 次重试（间隔 2 秒），覆盖 5xx 服务端错误。持续失败请检查网络连接和 GitCode 服务状态。
+
+## API GET 网络重试与 Host 回归
+
+GET 请求遇到 curl 传输错误（包括仍输出 HTTP `000` 或不完整响应）时，按现有重试次数和间隔重试；耗尽次数后返回失败状态。正常 HTTP 响应保留现有 5xx 重试和 4xx 返回行为。POST/PATCH 等写操作的传输错误不会新增自动重放，避免响应丢失时重复写入。
+
+在仓库根目录运行 `python3 submit_code/test_api_transport_retry.py`。测试执行脚本实际生成的 API helper，使用固定 curl 结果并让真实 curl 连接临时 127.0.0.1 服务；不访问 GitCode/CANNJudge，也不执行完整投稿、CANN 编译或 NPU 测试。
