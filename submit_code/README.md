@@ -362,7 +362,7 @@ https://clasign.osinfra.cn/sign-cla/68cbd4a3dbabc050b436cdd4/individual
 | `-d @file` 替代 `-d $body` | curl POST 数据写入临时文件后用 `@file` 引用，避免凭证暴露于进程表 |
 | `|| true` 保护 | `set -e` 下所有可能失败的命令均加保护，避免误退出 |
 | cleanup trap | EXIT/INT/TERM/HUP 时清理临时目录 + 移除 git config 中的凭证残留 + 删除 curl 配置文件 |
-| `--force-with-lease` | push 时安全覆盖，不会误推他人提交 |
+| 显式 `--force-with-lease=ref:SHA` | 记录克隆时的投稿分支 SHA；推送时远端必须仍在该 SHA，新分支必须仍不存在，否则拒绝覆盖并提示推送失败 |
 | 输入校验 | 算子名禁止路径穿越，学校/队名限制安全字符集，成员字段禁止 `\|` 分隔符 |
 | 令牌用户一致性 | 令牌所属用户必须与输入用户名一致，不一致直接退出 |
 | PR 用户过滤 | 匹配已有 PR 时同时检查 head 用户，避免误用其他账号的 PR |

@@ -674,6 +674,7 @@ else
 fi
 
 PR_BRANCH="submit/${TEAM_DIR_NAME}/${OP_BASE_NAME}"
+PR_EXPECTED_HEAD=$(git -C "$REPO_DIR" rev-parse --verify "refs/remotes/origin/${PR_BRANCH}" 2>/dev/null || true)
 info "创建分支: ${PR_BRANCH}"
 BRANCH_BASE="upstream/${TARGET_BRANCH}"
 if ! git -C "$REPO_DIR" rev-parse "$BRANCH_BASE" >/dev/null 2>&1; then
@@ -794,7 +795,7 @@ fi
 
 info "推送到 fork..."
 set +e
-PUSH_OUTPUT=$(git_with_token -C "$REPO_DIR" push --force "$FORK_PUBLIC_URL" "$PR_BRANCH" 2>&1)
+PUSH_OUTPUT=$(git_with_token -C "$REPO_DIR" push --force-with-lease="refs/heads/${PR_BRANCH}:${PR_EXPECTED_HEAD}" "$FORK_PUBLIC_URL" "$PR_BRANCH" 2>&1)
 PUSH_RC=$?
 set -e
 if [[ "$PUSH_RC" -ne 0 ]]; then
