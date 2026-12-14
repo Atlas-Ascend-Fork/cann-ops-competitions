@@ -12,6 +12,7 @@ CANNJudge 算子代码一键提交脚本。
 | curl | API 调用 | `curl --version` |
 | jq | JSON 解析 + URL 编码 | `jq --version` |
 | git | 仓库操作 | `git --version` |
+| GNU coreutils `timeout`（macOS 可用 `gtimeout`） | Git 克隆、同步和推送的超时控制 | `command -v timeout || command -v gtimeout` |
 | python3 + requests | CANNJudge 代码下载 | `python3 -c "import requests"` |
 
 ## 快速开始

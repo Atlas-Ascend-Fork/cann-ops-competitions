@@ -86,7 +86,7 @@ write_temp_json() {
 
 git_with_token() {
     LC_ALL=C CANN_SUBMIT_GIT_TOKEN="$GC_TOKEN" GIT_ASKPASS="$GIT_ASKPASS_SCRIPT" GIT_TERMINAL_PROMPT=0 \
-        timeout "$GIT_TIMEOUT" git -c credential.helper= -c "http.userAgent=${GIT_UA}" "$@"
+        "$TIMEOUT_CMD" "$GIT_TIMEOUT" git -c credential.helper= -c "http.userAgent=${GIT_UA}" "$@"
 }
 
 # ============================================================
@@ -119,6 +119,13 @@ chmod 700 "$GIT_ASKPASS_SCRIPT"
 for cmd in jq curl python3 git; do
     command -v "$cmd" >/dev/null 2>&1 || error "缺少必要依赖: $cmd，请先安装"
 done
+if command -v timeout >/dev/null 2>&1; then
+    TIMEOUT_CMD=timeout
+elif command -v gtimeout >/dev/null 2>&1; then
+    TIMEOUT_CMD=gtimeout
+else
+    error "缺少必要依赖: timeout (GNU coreutils)，请先安装"
+fi
 python3 -c "import requests" 2>/dev/null || error "缺少 Python 依赖: requests，请运行 pip install requests"
 
 CLA_SIGN_URL="https://clasign.osinfra.cn/sign-cla/68cbd4a3dbabc050b436cdd4/individual"
@@ -637,7 +644,7 @@ git -C "$REPO_DIR" remote set-url origin "$FORK_PUBLIC_URL"
 git -C "$REPO_DIR" remote add upstream "$UPSTREAM_URL" 2>/dev/null || true
 info "同步上游最新代码..."
 set +e
-FETCH_ERR=$(timeout "$GIT_TIMEOUT" git -C "$REPO_DIR" fetch upstream "$TARGET_BRANCH" 2>&1)
+FETCH_ERR=$("$TIMEOUT_CMD" "$GIT_TIMEOUT" git -C "$REPO_DIR" fetch upstream "$TARGET_BRANCH" 2>&1)
 FETCH_RC=$?
 set -e
 if [[ "$FETCH_RC" -eq 0 ]]; then
