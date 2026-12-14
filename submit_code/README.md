@@ -51,7 +51,7 @@ chmod +x submit_code.sh
 
 **目标仓库 URL 示例**：
 ```
-https://gitcode.com/cann/cann-ops-competitions/tree/master/03_university/CANN-ops-jiangshan-challenge-2026/preliminary/submissions
+https://gitcode.com/cann/cann-ops-competitions/tree/master/03_university/CANN-ops-challenge-2026-jiangshan/preliminary/submissions
 ```
 
 **邮箱一致性**：输入 CLA 邮箱后，若与 GitCode 默认邮箱不一致，脚本仅提示建议手动修改 GitCode 默认邮箱。脚本会将 `git config user.email` 设为 CLA 邮箱，确保 commit 通过 CLA 校验。通过网页创建 PR 时 CLA 校验可能失败（网页操作使用 GitCode 默认邮箱）。
@@ -154,14 +154,14 @@ GitCode 访问令牌:
   签署链接: https://clasign.osinfra.cn/sign-cla/68cbd4a3dbabc050b436cdd4/individual
 确认你自己 (GitCode: zhangsan_gc, 邮箱: zhangsan@nju.edu.cn) 已签署 CLA (y/n): y
 
-目标仓库地址 (如 https://gitcode.com/.../submissions): https://gitcode.com/cann/cann-ops-competitions/tree/master/03_university/CANN-ops-jiangshan-challenge-2026/preliminary/submissions
-[INFO] 竞赛仓验证通过: 路径: 03_university/CANN-ops-jiangshan-challenge-2026/preliminary/submissions
+目标仓库地址 (如 https://gitcode.com/.../submissions): https://gitcode.com/cann/cann-ops-competitions/tree/master/03_university/CANN-ops-challenge-2026-jiangshan/preliminary/submissions
+[INFO] 竞赛仓验证通过: 路径: 03_university/CANN-ops-challenge-2026-jiangshan/preliminary/submissions
 
 比赛名称 (如 算子挑战赛江山赛区预赛): 算子挑战赛江山赛区预赛
 
 学校代码缩写 (如 nju, seu, hitsz): nju
 队伍名称 (短横线分隔，如 op-pioneers): op-pioneers
-[INFO] 提交目录: 03_university/CANN-ops-jiangshan-challenge-2026/preliminary/submissions/nju_op-pioneers/
+[INFO] 提交目录: 03_university/CANN-ops-challenge-2026-jiangshan/preliminary/submissions/nju_op-pioneers/
 
 联系人姓名: 张三
 所属单位 (学校全称): 南京大学

@@ -348,7 +348,7 @@ done
 # --- 目标仓库地址 ---
 echo ""
 while true; do
-    read -rp "目标仓库地址 (如 https://gitcode.com/cann/cann-ops-competitions/tree/master/03_university/CANN-ops-jiangshan-challenge-2026/preliminary/submissions): " TARGET_URL
+    read -rp "目标仓库地址 (如 https://gitcode.com/cann/cann-ops-competitions/tree/master/03_university/CANN-ops-challenge-2026-jiangshan/preliminary/submissions): " TARGET_URL
     if [[ ! "$TARGET_URL" =~ ^https://gitcode\.com/([^/]+)/([^/]+)(/-)?/tree/([^/]+)/(.+)$ ]]; then
         warn "URL 格式不正确，应为: https://gitcode.com/{owner}/{repo}/tree/{branch}/{path}"; continue
     fi
