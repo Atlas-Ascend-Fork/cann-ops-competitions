@@ -256,6 +256,7 @@ def main():
     WRITE(f"device={device}  warmup={args.warmup}  iters={args.iter}\n"); FLUSH()
 
     fn_lookup = {k: getattr(ops_gnn, k) for k in SHAPES}
+    failed_cases = 0
 
     for op_name, shape_list in configs:
         fn = fn_lookup[op_name]
@@ -292,12 +293,23 @@ def main():
                     lat = bench(fn, tensor_args, args.warmup, args.iter, device)
                     row += f" {lat:>8.3f}ms"
                 except Exception as e:
+                    failed_cases += 1
                     row += f" {'ERR':>10s}"
+                    print(
+                        f"benchmark failed: op={op_name}, shape={label}, "
+                        f"dtype={dtype_str(dtype)}: {e}",
+                        file=sys.stderr,
+                    )
 
             WRITE(row + "\n"); FLUSH()
 
+    if failed_cases:
+        print(f"benchmark failed: {failed_cases} case(s)", file=sys.stderr)
+        return 1
+
     WRITE(f"\nDone.\n"); FLUSH()
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
