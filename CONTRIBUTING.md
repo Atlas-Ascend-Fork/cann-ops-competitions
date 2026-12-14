@@ -70,7 +70,7 @@ team01_nju_image-classification/
 ```
 
 ### 3. 运行说明
-```markdown
+````markdown
 ## 环境要求
 - CANN 版本：[版本号]
 - 硬件要求：[硬件配置]
@@ -93,7 +93,7 @@ python run.py --config config.yaml
 
 ## 性能指标
 [提供作品的关键性能指标]
-```
+````
 
 ### 4. 其他信息
 ```markdown
