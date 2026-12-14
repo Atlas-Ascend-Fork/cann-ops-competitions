@@ -969,10 +969,10 @@ textLength 为负或超过容量、output shape/dtype 不一致以及 workspace 
 4. [CANN 社区任务 2026 算子设计文档模板](https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/resources/design_template.md)
 5. [CANN 生态算子开源精度标准](https://gitcode.com/cann/opbase/blob/master/docs/zh/ops_precision_standard/experimental_standard.md)
 6. [ATK](https://gitcode.com/AscendTest/ATK)
-7. [仓内 ValueDepend meta 注册模式](../ops-transformer/attention/stem_oam_prep_varlen_q/op_host/stem_oam_prep_varlen_q_def.cpp)
-8. [仓内 ValueDepend meta Host 取值模式](../ops-transformer/attention/stem_oam_prep_varlen_q/op_host/arch35/stem_oam_prep_varlen_q_tiling.cpp)
-9. [仓内 A2 FIA 核数、blockDim 与 workspace 模式](../ops-transformer/attention/fused_infer_attention_score/op_host/arch22/fia_tiling_nonquant.cpp)
-10. [仓内 A2 FIA C/V 核索引映射](../ops-transformer/attention/fused_infer_attention_score/op_kernel/arch22/fia_kernel_nonquant.h)
+7. [仓内 ValueDepend meta 注册模式](https://gitcode.com/cann/ops-transformer/blob/master/attention/stem_oam_prep_varlen_q/op_host/stem_oam_prep_varlen_q_def.cpp)
+8. [仓内 ValueDepend meta Host 取值模式](https://gitcode.com/cann/ops-transformer/blob/master/attention/stem_oam_prep_varlen_q/op_host/arch35/stem_oam_prep_varlen_q_tiling.cpp)
+9. [仓内 A2 FIA 核数、blockDim 与 workspace 模式](https://gitcode.com/cann/ops-transformer/blob/master/attention/fused_infer_attention_score/op_host/arch22/fia_tiling_nonquant.cpp)
+10. [仓内 A2 FIA C/V 核索引映射](https://gitcode.com/cann/ops-transformer/blob/master/attention/fused_infer_attention_score/op_kernel/arch22/fia_kernel_nonquant.h)
 11. 本地任务书：`../SlidingTileAttention算子开发（A2）官方/SlidingTileAttention算子开发任务书.md`
 12. 本地 ATK 资产：`../SlidingTileAttention算子开发（A2）官方/slidingTileAttention_testCase/`
 13. 目标代码仓：`../ops-transformer/`

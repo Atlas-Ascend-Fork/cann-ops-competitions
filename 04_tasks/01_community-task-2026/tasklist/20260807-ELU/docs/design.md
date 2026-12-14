@@ -5,7 +5,7 @@
 ### 1.1 任务来源
 
 本任务是昇腾 2026 年 8 月社区任务「ELU 算子开发」，任务书见
-[asc_elu_task_doc.md](../cann-ops-competitions/04_tasks/01_community-task-2026/docs/202608/asc_elu_task_doc.md)。
+[asc_elu_task_doc.md](https://gitcode.com/cann/cann-ops-competitions/blob/master/04_tasks/01_community-task-2026/docs/202608/asc_elu_task_doc.md)。
 
 ### 1.2 开发目标
 
