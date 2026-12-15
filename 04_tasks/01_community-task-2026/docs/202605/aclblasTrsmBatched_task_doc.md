@@ -12,7 +12,7 @@
 
 参考 cuBLAS 库中的 `cublas<t>trsmBatched` 接口（https://docs.nvidia.com/cuda/cublas/index.html#2.7.12），在昇腾 NPU 上基于 Ascend C 编程语言实现功能一致的算子，完成算子设计、开发、测试全流程工作，验收通过后将算子提交至昇腾算子开源仓。
 
-本任务同时支持 **float32（单精度实数）** 和 **complex<float>（单精度复数）** 两种数据类型。
+本任务同时支持 **float32（单精度实数）** 和 **`complex<float>`（单精度复数）** 两种数据类型。
 
 ## 算子定义
 
@@ -61,21 +61,21 @@ void aclblasCtrsmBatched(
 执行批量三角矩阵求解运算：求解 `A * X = alpha * B`（side='L'）或 `X * A = alpha * B`（side='R'），其中 A 为三角矩阵。支持批量处理多个相同尺寸的三角求解问题。
 
 - **StrsmBatched**：单精度实数版本（float32），对标 cuBLAS `cublasStrsmBatched`。
-- **CtrsmBatched**：单精度复数版本（complex64 / complex<float>），对标 cuBLAS `cublasCtrsmBatched`。
+- **CtrsmBatched**：单精度复数版本（complex64 / `complex<float>`），对标 cuBLAS `cublasCtrsmBatched`。
 
 两个版本的计算逻辑一致，仅数据类型不同。复数版本涉及复数乘法、复数求逆等额外运算。
 
 ### 数据类型
 
 - **StrsmBatched**：输入/输出为单精度浮点数（float32）
-- **CtrsmBatched**：输入/输出为单精度复数浮点数（complex64，即 complex<float>）
+- **CtrsmBatched**：输入/输出为单精度复数浮点数（complex64，即 `complex<float>`）
 - 数据格式：行主序（Row-Major）
 
 ## 核心开发要求及验收标准
 
 ### 功能实现要求
 
-1. 与 cuBLAS `cublasStrsmBatched` / `cublasCtrsmBatched` 核心功能完全对齐，同时支持 **float32（单精度实数）** 和 **complex<float>（单精度复数）** 两种数据类型。
+1. 与 cuBLAS `cublasStrsmBatched` / `cublasCtrsmBatched` 核心功能完全对齐，同时支持 **float32（单精度实数）** 和 **`complex<float>`（单精度复数）** 两种数据类型。
 2. 必须支持左右乘模式（side='L'/'R'）、上下三角模式（uplo='U'/'L'）、转置模式（transa='N'/'T'）、单位三角矩阵模式（diag='U'/'N'）。
 3. 必须支持批处理功能（batchCount > 0）。
 4. 必须实现算子泛化功能，满足各类合法输入场景的计算需求，验收阶段将采用泛化数据进行验收。

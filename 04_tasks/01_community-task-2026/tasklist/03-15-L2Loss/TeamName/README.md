@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_l2_loss.cpp](./examples/test_aclnn_l2_loss.cpp) | 通过[test_aclnn_l2_loss](./docs/aclnnL2Loss.md)接口方式调用L2Loss算子。 |
+| aclnn调用 | `test_aclnn_l2_loss.cpp` | 通过`test_aclnn_l2_loss`接口方式调用L2Loss算子。 |
 
 ## 贡献说明
 

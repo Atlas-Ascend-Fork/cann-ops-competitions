@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_soft_margin_loss.cpp](./examples/test_aclnn_soft_margin_loss.cpp) | 通过[test_aclnn_soft_margin_loss](./docs/aclnnSoftMarginLoss.md)接口方式调用SoftMarginLoss算子。 |
+| aclnn调用 | `test_aclnn_soft_margin_loss.cpp` | 通过`test_aclnn_soft_margin_loss`接口方式调用SoftMarginLoss算子。 |
 
 ## 贡献说明
 

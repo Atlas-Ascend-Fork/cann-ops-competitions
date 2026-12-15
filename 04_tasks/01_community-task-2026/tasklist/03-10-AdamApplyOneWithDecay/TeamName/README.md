@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_adam_apply_one_with_decay.cpp](./examples/test_aclnn_adam_apply_one_with_decay.cpp) | 通过[test_aclnn_adam_apply_one_with_decay](./docs/aclnnAdamApplyOneWithDecay.md)接口方式调用AdamApplyOneWithDecay算子。 |
+| aclnn调用 | `test_aclnn_adam_apply_one_with_decay.cpp` | 通过`test_aclnn_adam_apply_one_with_decay`接口方式调用AdamApplyOneWithDecay算子。 |
 
 ## 贡献说明
 

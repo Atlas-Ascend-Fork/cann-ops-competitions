@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_reduce_nansum.cpp](./examples/test_aclnn_reduce_nansum.cpp) | 通过[test_aclnn_reduce_nansum](./docs/aclnnReduceNansum.md)接口方式调用ReduceNansum算子。 |
+| aclnn调用 | `test_aclnn_reduce_nansum.cpp` | 通过`test_aclnn_reduce_nansum`接口方式调用ReduceNansum算子。 |
 
 ## 贡献说明
 

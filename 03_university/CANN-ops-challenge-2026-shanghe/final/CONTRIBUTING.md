@@ -39,7 +39,7 @@ team01_nju_op-pioneers/
 
 ### 1. code/（算子代码）
 
-算子代码直接下载[CANNJudge]((https://cannjudge.cn/))平台得分的工程代码即可，步骤如下：
+算子代码直接下载[CANNJudge](https://cannjudge.cn/)平台得分的工程代码即可，步骤如下：
 
 （1）打开[Batch_To_Space 算子题目页面](https://cannjudge.cn/public/op_challenge_jiangshan_final/batch_to_space)
 

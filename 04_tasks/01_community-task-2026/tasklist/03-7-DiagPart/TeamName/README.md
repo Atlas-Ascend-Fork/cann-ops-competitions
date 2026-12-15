@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_diag_part.cpp](./examples/test_aclnn_diag_part.cpp) | 通过[test_aclnn_diag_part](./docs/aclnnDiagPart.md)接口方式调用DiagPart算子。 |
+| aclnn调用 | `test_aclnn_diag_part.cpp` | 通过`test_aclnn_diag_part`接口方式调用DiagPart算子。 |
 
 ## 贡献说明
 

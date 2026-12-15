@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_adam_apply_one.cpp](./examples/test_aclnn_adam_apply_one.cpp) | 通过[test_aclnn_adam_apply_one](./docs/aclnnAdamApplyOne.md)接口方式调用AdamApplyOne算子。 |
+| aclnn调用 | `test_aclnn_adam_apply_one.cpp` | 通过`test_aclnn_adam_apply_one`接口方式调用AdamApplyOne算子。 |
 
 ## 贡献说明
 

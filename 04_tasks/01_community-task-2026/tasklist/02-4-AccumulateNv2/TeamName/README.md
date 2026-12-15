@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_accumulate_nv2.cpp](./examples/test_aclnn_accumulate_nv2.cpp) | 通过[test_aclnn_accumulate_nv2](./docs/aclnnAccumulateNv2.md)接口方式调用AccumulateNv2算子。 |
+| aclnn调用 | `test_aclnn_accumulate_nv2.cpp` | 通过`test_aclnn_accumulate_nv2`接口方式调用AccumulateNv2算子。 |
 
 ## 贡献说明
 

@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_real.cpp](./examples/test_aclnn_real.cpp) | 通过[test_aclnn_real](./docs/aclnnReal.md)接口方式调用Real算子。 |
+| aclnn调用 | `test_aclnn_real.cpp` | 通过`test_aclnn_real`接口方式调用Real算子。 |
 
 ## 贡献说明
 

@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_max_pool3_d.cpp](./examples/test_aclnn_max_pool3_d.cpp) | 通过[test_aclnn_max_pool3_d](./docs/aclnnMaxPool3D.md)接口方式调用MaxPool3D算子。 |
+| aclnn调用 | `test_aclnn_max_pool3_d.cpp` | 通过`test_aclnn_max_pool3_d`接口方式调用MaxPool3D算子。 |
 
 ## 贡献说明
 

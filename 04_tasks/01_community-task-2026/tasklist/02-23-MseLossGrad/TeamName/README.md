@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_mse_loss_grad.cpp](./examples/test_aclnn_mse_loss_grad.cpp) | 通过[test_aclnn_mse_loss_grad](./docs/aclnnMseLossGrad.md)接口方式调用MseLossGrad算子。 |
+| aclnn调用 | `test_aclnn_mse_loss_grad.cpp` | 通过`test_aclnn_mse_loss_grad`接口方式调用MseLossGrad算子。 |
 
 ## 贡献说明
 

@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_sign_bits_unpack.cpp](./examples/test_aclnn_sign_bits_unpack.cpp) | 通过[test_aclnn_sign_bits_unpack](./docs/aclnnSignBitsUnpack.md)接口方式调用SignBitsUnpack算子。 |
+| aclnn调用 | `test_aclnn_sign_bits_unpack.cpp` | 通过`test_aclnn_sign_bits_unpack`接口方式调用SignBitsUnpack算子。 |
 
 ## 贡献说明
 

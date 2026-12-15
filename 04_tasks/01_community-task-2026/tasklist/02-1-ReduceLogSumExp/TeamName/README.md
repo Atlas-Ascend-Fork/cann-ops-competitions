@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_reduce_log_sum_exp.cpp](./examples/test_aclnn_reduce_log_sum_exp.cpp) | 通过[test_aclnn_reduce_log_sum_exp](./docs/aclnnReduceLogSumExp.md)接口方式调用ReduceLogSumExp算子。 |
+| aclnn调用 | `test_aclnn_reduce_log_sum_exp.cpp` | 通过`test_aclnn_reduce_log_sum_exp`接口方式调用ReduceLogSumExp算子。 |
 
 ## 贡献说明
 

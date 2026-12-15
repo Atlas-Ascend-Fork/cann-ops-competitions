@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_ascend_anti_quant_v2.cpp](./examples/test_aclnn_ascend_anti_quant_v2.cpp) | 通过[test_aclnn_ascend_anti_quant_v2](./docs/aclnnAscendAntiQuantV2.md)接口方式调用AscendAntiQuantV2算子。 |
+| aclnn调用 | `test_aclnn_ascend_anti_quant_v2.cpp` | 通过`test_aclnn_ascend_anti_quant_v2`接口方式调用AscendAntiQuantV2算子。 |
 
 ## 贡献说明
 

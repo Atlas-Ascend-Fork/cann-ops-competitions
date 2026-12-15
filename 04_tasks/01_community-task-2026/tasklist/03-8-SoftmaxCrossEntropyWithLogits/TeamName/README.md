@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_softmax_cross_entropy_with_logits.cpp](./examples/test_aclnn_softmax_cross_entropy_with_logits.cpp) | 通过[test_aclnn_softmax_cross_entropy_with_logits](./docs/aclnnSoftmaxCrossEntropyWithLogits.md)接口方式调用SoftmaxCrossEntropyWithLogits算子。 |
+| aclnn调用 | `test_aclnn_softmax_cross_entropy_with_logits.cpp` | 通过`test_aclnn_softmax_cross_entropy_with_logits`接口方式调用SoftmaxCrossEntropyWithLogits算子。 |
 
 ## 贡献说明
 

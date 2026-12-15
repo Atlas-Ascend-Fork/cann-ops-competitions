@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_prelu_grad_update.cpp](./examples/test_aclnn_prelu_grad_update.cpp) | 通过[test_aclnn_prelu_grad_update](./docs/aclnnPreluGradUpdate.md)接口方式调用PreluGradUpdate算子。 |
+| aclnn调用 | `test_aclnn_prelu_grad_update.cpp` | 通过`test_aclnn_prelu_grad_update`接口方式调用PreluGradUpdate算子。 |
 
 ## 贡献说明
 

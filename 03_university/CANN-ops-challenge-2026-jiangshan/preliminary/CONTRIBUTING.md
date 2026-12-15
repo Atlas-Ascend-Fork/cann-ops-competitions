@@ -39,7 +39,7 @@ team01_nju_op-pioneers/
 
 ### 1. code/（算子代码）
 
-算子代码直接下载[CANNJudge]((https://cannjudge.cn/))平台得分的工程代码即可，步骤如下：
+算子代码直接下载[CANNJudge](https://cannjudge.cn/)平台得分的工程代码即可，步骤如下：
 
 （1）打开算子题目页面，以预选赛Erf算子为例，打开[Erf算子题目页面](https://cannjudge.cn/public/op_challenge_jiangshan_prelim/erf)
 

@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_threshold_grad_v2_d.cpp](./examples/test_aclnn_threshold_grad_v2_d.cpp) | 通过[test_aclnn_threshold_grad_v2_d](./docs/aclnnThresholdGradV2D.md)接口方式调用ThresholdGradV2D算子。 |
+| aclnn调用 | `test_aclnn_threshold_grad_v2_d.cpp` | 通过`test_aclnn_threshold_grad_v2_d`接口方式调用ThresholdGradV2D算子。 |
 
 ## 贡献说明
 

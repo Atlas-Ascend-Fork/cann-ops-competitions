@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_reduce_std_v2_update.cpp](./examples/test_aclnn_reduce_std_v2_update.cpp) | 通过[test_aclnn_reduce_std_v2_update](./docs/aclnnReduceStdV2Update.md)接口方式调用ReduceStdV2Update算子。 |
+| aclnn调用 | `test_aclnn_reduce_std_v2_update.cpp` | 通过`test_aclnn_reduce_std_v2_update`接口方式调用ReduceStdV2Update算子。 |
 
 ## 贡献说明
 

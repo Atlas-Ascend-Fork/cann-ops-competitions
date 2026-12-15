@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_reduce_std_with_mean.cpp](./examples/test_aclnn_reduce_std_with_mean.cpp) | 通过[test_aclnn_reduce_std_with_mean](./docs/aclnnReduceStdWithMean.md)接口方式调用ReduceStdWithMean算子。 |
+| aclnn调用 | `test_aclnn_reduce_std_with_mean.cpp` | 通过`test_aclnn_reduce_std_with_mean`接口方式调用ReduceStdWithMean算子。 |
 
 ## 贡献说明
 

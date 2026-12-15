@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_sync_batch_norm_backward_elemt.cpp](./examples/test_aclnn_sync_batch_norm_backward_elemt.cpp) | 通过[test_aclnn_sync_batch_norm_backward_elemt](./docs/aclnnSyncBatchNormBackwardElemt.md)接口方式调用SyncBatchNormBackwardElemt算子。 |
+| aclnn调用 | `test_aclnn_sync_batch_norm_backward_elemt.cpp` | 通过`test_aclnn_sync_batch_norm_backward_elemt`接口方式调用SyncBatchNormBackwardElemt算子。 |
 
 ## 贡献说明
 

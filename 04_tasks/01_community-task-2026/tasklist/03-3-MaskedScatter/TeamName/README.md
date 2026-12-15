@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_masked_scatter.cpp](./examples/test_aclnn_masked_scatter.cpp) | 通过[test_aclnn_masked_scatter](./docs/aclnnMaskedScatter.md)接口方式调用MaskedScatter算子。 |
+| aclnn调用 | `test_aclnn_masked_scatter.cpp` | 通过`test_aclnn_masked_scatter`接口方式调用MaskedScatter算子。 |
 
 ## 贡献说明
 

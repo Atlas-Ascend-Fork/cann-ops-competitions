@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_softplus.cpp](./examples/test_aclnn_softplus.cpp) | 通过[test_aclnn_softplus](./docs/aclnnSoftplus.md)接口方式调用Softplus算子。 |
+| aclnn调用 | `test_aclnn_softplus.cpp` | 通过`test_aclnn_softplus`接口方式调用Softplus算子。 |
 
 ## 贡献说明
 

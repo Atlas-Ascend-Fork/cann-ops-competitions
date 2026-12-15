@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_roll.cpp](./examples/test_aclnn_roll.cpp) | 通过[test_aclnn_roll](./docs/aclnnRoll.md)接口方式调用Roll算子。 |
+| aclnn调用 | `test_aclnn_roll.cpp` | 通过`test_aclnn_roll`接口方式调用Roll算子。 |
 
 ## 贡献说明
 

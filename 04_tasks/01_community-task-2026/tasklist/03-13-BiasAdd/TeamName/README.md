@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_bias_add.cpp](./examples/test_aclnn_bias_add.cpp) | 通过[test_aclnn_bias_add](./docs/aclnnBiasAdd.md)接口方式调用BiasAdd算子。 |
+| aclnn调用 | `test_aclnn_bias_add.cpp` | 通过`test_aclnn_bias_add`接口方式调用BiasAdd算子。 |
 
 ## 贡献说明
 

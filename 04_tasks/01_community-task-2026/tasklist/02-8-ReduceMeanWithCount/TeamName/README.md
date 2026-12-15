@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_reduce_mean_with_count.cpp](./examples/test_aclnn_reduce_mean_with_count.cpp) | 通过[test_aclnn_reduce_mean_with_count](./docs/aclnnReduceMeanWithCount.md)接口方式调用ReduceMeanWithCount算子。 |
+| aclnn调用 | `test_aclnn_reduce_mean_with_count.cpp` | 通过`test_aclnn_reduce_mean_with_count`接口方式调用ReduceMeanWithCount算子。 |
 
 ## 贡献说明
 

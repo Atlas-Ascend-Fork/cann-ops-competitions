@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_reduce_sum.cpp](./examples/test_aclnn_reduce_sum.cpp) | 通过[test_aclnn_reduce_sum](./docs/aclnnReduceSum.md)接口方式调用ReduceSum算子。 |
+| aclnn调用 | `test_aclnn_reduce_sum.cpp` | 通过`test_aclnn_reduce_sum`接口方式调用ReduceSum算子。 |
 
 ## 贡献说明
 

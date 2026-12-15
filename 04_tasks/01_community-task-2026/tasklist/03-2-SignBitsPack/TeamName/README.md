@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_sign_bits_pack.cpp](./examples/test_aclnn_sign_bits_pack.cpp) | 通过[test_aclnn_sign_bits_pack](./docs/aclnnSignBitsPack.md)接口方式调用SignBitsPack算子。 |
+| aclnn调用 | `test_aclnn_sign_bits_pack.cpp` | 通过`test_aclnn_sign_bits_pack`接口方式调用SignBitsPack算子。 |
 
 ## 贡献说明
 

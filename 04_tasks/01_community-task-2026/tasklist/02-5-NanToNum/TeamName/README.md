@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_nan_to_num.cpp](./examples/test_aclnn_nan_to_num.cpp) | 通过[test_aclnn_nan_to_num](./docs/aclnnNanToNum.md)接口方式调用NanToNum算子。 |
+| aclnn调用 | `test_aclnn_nan_to_num.cpp` | 通过`test_aclnn_nan_to_num`接口方式调用NanToNum算子。 |
 
 ## 贡献说明
 

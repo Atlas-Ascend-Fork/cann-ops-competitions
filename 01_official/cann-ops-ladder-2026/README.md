@@ -102,6 +102,6 @@ CANN 算子天梯赛长期举办，当前展示9月赛事的时间信息。
 * **QQ 交流群**：`1106750064`
 * **扫码进群**：
 
-<img src="https://raw.gitcode.com/user-images/assets/9908096/87b2729e-4875-4fc6-aca0-6ab706668943/0141f39df950ab1093750ccd849e9d81.jpg" width=300>
+<img src="https://raw.gitcode.com/user-images/assets/9908096/87b2729e-4875-4fc6-aca0-6ab706668943/0141f39df950ab1093750ccd849e9d81.jpg" width="300">
 
 *最终解释权归主办方所有*

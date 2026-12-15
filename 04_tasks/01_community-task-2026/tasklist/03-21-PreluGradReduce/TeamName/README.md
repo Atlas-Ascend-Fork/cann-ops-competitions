@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_prelu_grad_reduce.cpp](./examples/test_aclnn_prelu_grad_reduce.cpp) | 通过[test_aclnn_prelu_grad_reduce](./docs/aclnnPreluGradReduce.md)接口方式调用PreluGradReduce算子。 |
+| aclnn调用 | `test_aclnn_prelu_grad_reduce.cpp` | 通过`test_aclnn_prelu_grad_reduce`接口方式调用PreluGradReduce算子。 |
 
 ## 贡献说明
 

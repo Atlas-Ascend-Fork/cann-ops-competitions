@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_reduce_any.cpp](./examples/test_aclnn_reduce_any.cpp) | 通过[test_aclnn_reduce_any](./docs/aclnnReduceAny.md)接口方式调用ReduceAny算子。 |
+| aclnn调用 | `test_aclnn_reduce_any.cpp` | 通过`test_aclnn_reduce_any`接口方式调用ReduceAny算子。 |
 
 ## 贡献说明
 

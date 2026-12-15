@@ -31,7 +31,7 @@ aclnnStatus aclnnUpsampleNearest3d(
     void *workspace, uint64_t workspaceSize, aclOpExecutor *executor, aclrtStream stream);
 ```
 
-- `output_size`（可选，list<int64>，长度 3）：输出 D/H/W 尺寸；
+- `output_size`（可选，`list<int64>`，长度 3）：输出 D/H/W 尺寸；
 - `scale_d / scale_h / scale_w`（可选，float）：三个维度的缩放系数；
 - `output_size` 与 `scales` 必须且只能给一个（infershape 中强校验）；
 - 反归一化方向：kernel 内统一按 `src_idx = floor((dst_idx + 0.5 * isExact) * scale)` 计算，

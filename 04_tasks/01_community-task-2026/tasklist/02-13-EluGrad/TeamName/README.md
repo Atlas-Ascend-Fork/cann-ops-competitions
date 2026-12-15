@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_elu_grad.cpp](./examples/test_aclnn_elu_grad.cpp) | 通过[test_aclnn_elu_grad](./docs/aclnnEluGrad.md)接口方式调用EluGrad算子。 |
+| aclnn调用 | `test_aclnn_elu_grad.cpp` | 通过`test_aclnn_elu_grad`接口方式调用EluGrad算子。 |
 
 ## 贡献说明
 

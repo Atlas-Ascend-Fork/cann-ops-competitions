@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_tile.cpp](./examples/test_aclnn_tile.cpp) | 通过[test_aclnn_tile](./docs/aclnnTile.md)接口方式调用Tile算子。 |
+| aclnn调用 | `test_aclnn_tile.cpp` | 通过`test_aclnn_tile`接口方式调用Tile算子。 |
 
 ## 贡献说明
 

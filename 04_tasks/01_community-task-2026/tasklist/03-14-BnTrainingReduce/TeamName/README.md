@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_bn_training_reduce.cpp](./examples/test_aclnn_bn_training_reduce.cpp) | 通过[test_aclnn_bn_training_reduce](./docs/aclnnBnTrainingReduce.md)接口方式调用BnTrainingReduce算子。 |
+| aclnn调用 | `test_aclnn_bn_training_reduce.cpp` | 通过`test_aclnn_bn_training_reduce`接口方式调用BnTrainingReduce算子。 |
 
 ## 贡献说明
 

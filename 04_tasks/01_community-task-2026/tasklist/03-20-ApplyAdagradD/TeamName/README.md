@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_apply_adagrad_d.cpp](./examples/test_aclnn_apply_adagrad_d.cpp) | 通过[test_aclnn_apply_adagrad_d](./docs/aclnnApplyAdagradD.md)接口方式调用ApplyAdagradD算子。 |
+| aclnn调用 | `test_aclnn_apply_adagrad_d.cpp` | 通过`test_aclnn_apply_adagrad_d`接口方式调用ApplyAdagradD算子。 |
 
 ## 贡献说明
 

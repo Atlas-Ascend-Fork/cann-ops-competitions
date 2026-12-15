@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_atan2.cpp](./examples/test_aclnn_atan2.cpp) | 通过[test_aclnn_atan2](./docs/aclnnAtan2.md)接口方式调用Atan2算子。 |
+| aclnn调用 | `test_aclnn_atan2.cpp` | 通过`test_aclnn_atan2`接口方式调用Atan2算子。 |
 
 ## 贡献说明
 

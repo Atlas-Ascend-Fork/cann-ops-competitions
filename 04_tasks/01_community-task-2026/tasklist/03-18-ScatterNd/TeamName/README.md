@@ -58,7 +58,7 @@ $$
 
 | 调用方式 | 调用样例                                                                   | 说明                                                           |
 |--------------|------------------------------------------------------------------------|--------------------------------------------------------------|
-| aclnn调用 | [test_aclnn_scatter_nd.cpp](./examples/test_aclnn_scatter_nd.cpp) | 通过[test_aclnn_scatter_nd](./docs/aclnnScatterNd.md)接口方式调用ScatterNd算子。 |
+| aclnn调用 | `test_aclnn_scatter_nd.cpp` | 通过`test_aclnn_scatter_nd`接口方式调用ScatterNd算子。 |
 
 ## 贡献说明
 
