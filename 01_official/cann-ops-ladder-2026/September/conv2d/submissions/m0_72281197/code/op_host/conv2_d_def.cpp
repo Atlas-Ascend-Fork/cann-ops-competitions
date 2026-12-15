@@ -1,0 +1,51 @@
+#include "register/op_def_registry.h"
+namespace ops{
+class Conv2D:public OpDef{
+public:
+explicit Conv2D(const char*name):OpDef(name)
+{
+this->Input("input")
+.ParamType(REQUIRED)
+.DataType({ge::DT_FLOAT16,ge::DT_FLOAT,ge::DT_BF16})
+.Format({ge::FORMAT_ND,ge::FORMAT_ND,ge::FORMAT_ND})
+.UnknownShapeFormat({ge::FORMAT_ND,ge::FORMAT_ND,ge::FORMAT_ND})
+.AutoContiguous();
+this->Input("weight")
+.ParamType(REQUIRED)
+.DataType({ge::DT_FLOAT16,ge::DT_FLOAT,ge::DT_BF16})
+.Format({ge::FORMAT_ND,ge::FORMAT_ND,ge::FORMAT_ND})
+.UnknownShapeFormat({ge::FORMAT_ND,ge::FORMAT_ND,ge::FORMAT_ND})
+.AutoContiguous();
+this->Input("bias")
+.ParamType(OPTIONAL)
+.DataType({ge::DT_FLOAT16,ge::DT_FLOAT,ge::DT_BF16})
+.Format({ge::FORMAT_ND,ge::FORMAT_ND,ge::FORMAT_ND})
+.UnknownShapeFormat({ge::FORMAT_ND,ge::FORMAT_ND,ge::FORMAT_ND})
+.AutoContiguous();
+this->Output("output")
+.ParamType(REQUIRED)
+.DataType({ge::DT_FLOAT16,ge::DT_FLOAT,ge::DT_BF16})
+.Format({ge::FORMAT_ND,ge::FORMAT_ND,ge::FORMAT_ND})
+.UnknownShapeFormat({ge::FORMAT_ND,ge::FORMAT_ND,ge::FORMAT_ND})
+.AutoContiguous();
+this->Attr("stride")
+.AttrType(OPTIONAL)
+.ListInt({1,1});
+this->Attr("padding")
+.AttrType(OPTIONAL)
+.ListInt({0,0});
+this->Attr("groups")
+.AttrType(OPTIONAL)
+.Int(1);
+this->Attr("dilation")
+.AttrType(OPTIONAL)
+.ListInt({1,1});
+this->Attr("use_bias")
+.AttrType(OPTIONAL)
+.Bool(1);
+this->AICore().AddConfig("ascend910b");
+this->AICore().AddConfig("ascend910_93");
+}
+};
+OP_ADD(Conv2D);
+}
