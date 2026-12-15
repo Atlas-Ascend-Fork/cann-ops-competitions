@@ -176,7 +176,6 @@ aclblasStatus_t aclblasCsyrk(
 - **【补充说明】填写示例：本人gitcode账号是 yolo，现在参与社区任务"7月社区任务-aclnnRoll算子开发"，需要申请A2/A3算力进行任务开发。**
 
   ![环境截图](./pics/zaixiankaifa1.png)
-  ![环境截图](./pics/apply.png)
 
 2. 开源仓提供100小时免费时长，请不使用时及时关闭，用时耗尽前请务必保存相关资料，建议及时提交备份。
 
