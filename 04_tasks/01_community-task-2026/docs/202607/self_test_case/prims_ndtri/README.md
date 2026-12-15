@@ -97,7 +97,7 @@ $$\text{AIV\_VEC占比} = \frac{\text{computeTime}}{\text{total2} - \text{total1
 ## 编译运行
 
 - 配置环境变量
-  请根据当前环境上CANN开发套件包的[安装方式](../../../../docs/quick_start.md#prepare&install)，配置环境变量。
+  请先安装 CANN 开发套件包，并根据当前环境的安装方式配置环境变量。
   ```bash
   source ${install_path}/cann/set_env.sh
   ```
