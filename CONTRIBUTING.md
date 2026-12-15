@@ -156,7 +156,7 @@ python run.py --config config.yaml
 ## 🆘 遇到问题？
 
 如果在提交过程中遇到问题，请通过以下方式联系我们：
-- 提交 GitCode Issue：https://gitcode.com/cann/cann-competitions/issues
+- 提交 GitCode Issue：https://gitcode.com/cann/cann-ops-competitions/issues
 - 发送邮件：contact@cann-community.com
 
 感谢您的参与和贡献！
