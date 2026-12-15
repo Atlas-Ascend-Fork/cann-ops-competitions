@@ -78,6 +78,22 @@ build_pr_body() {
     printf '%s\n' '## 团队信息' "- 团队名称：${TEAM_SLUG}" "- 所属单位：${SCHOOL_FULL}" '- 团队成员：' "${members_md}" '## 算子信息' "- 算子名称：${OP_BASE_NAME}" "- CANNJudge 题目：${CJ_PROB_TITLE}" '' '## 算子实现介绍' "${IMPL_DESC}"
 }
 
+build_readme_body() {
+    local members_md
+    members_md=$(format_members_md)
+    printf '%s\n' '## 团队信息' '' \
+        "- 团队名称：${TEAM_SLUG}" \
+        "- 所属单位：${SCHOOL_FULL}" \
+        '- 团队成员：'
+    printf '%s\n' "$members_md"
+    printf '%s\n' "- 联系人：${CONTACT_NAME}" \
+        "- 联系邮箱：${USER_EMAIL}" \
+        '' \
+        '## 算子信息' '' \
+        "- 算子名称：${OP_BASE_NAME}" \
+        "- CANNJudge 题目：${CJ_PROB_TITLE}"
+}
+
 write_temp_json() {
     local filepath="$1" content="$2"
     printf '%s' "$content" > "$filepath"
@@ -745,21 +761,7 @@ cd "$CODE_DIR" && find . -type f | sort | while IFS= read -r line; do echo "  ${
 # ============================================================
 step "生成 README.md"
 
-MEMBERS_MD=$(format_members_md)
-
-{
-    printf '%s\n' '## 团队信息' '' \
-        "- 团队名称：${TEAM_SLUG}" \
-        "- 所属单位：${SCHOOL_FULL}" \
-        '- 团队成员：'
-    printf '%s' "$MEMBERS_MD"
-    printf '%s\n' "- 联系人：${CONTACT_NAME}" \
-        "- 联系邮箱：${USER_EMAIL}" \
-        '' \
-        '## 算子信息' '' \
-        "- 算子名称：${OP_BASE_NAME}" \
-        "- CANNJudge 题目：${CJ_PROB_TITLE}"
-} > "${SUBMIT_FULL_DIR}/README.md"
+build_readme_body > "${SUBMIT_FULL_DIR}/README.md"
 
 if [[ ! -f "${SUBMIT_FULL_DIR}/README.md" ]]; then
     error "README.md 生成失败"
