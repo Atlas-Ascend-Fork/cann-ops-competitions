@@ -7,11 +7,37 @@ npu_op_code_gen(
 )
 
 npu_op_library(cust_optiling TILING ${host_src})
+target_compile_definitions(cust_optiling PRIVATE
+    GELU_V2_FP32_ULTRA_CORE_CAP=${GELU_V2_FP32_ULTRA_CORE_CAP}
+    GELU_V2_FP32_4M_SINGLE_BUFFER=${GELU_V2_FP32_4M_SINGLE_BUFFER}
+    GELU_V2_FP32_4M_TILE=${GELU_V2_FP32_4M_TILE}
+    GELU_V2_FP32_SMALL_CORE_NUM=${GELU_V2_FP32_SMALL_CORE_NUM}
+)
 
-file(GLOB autogen_aclnn_src ${ASCEND_AUTOGEN_PATH}/aclnn_*.cpp)
-set_source_files_properties(${autogen_aclnn_src} PROPERTIES GENERATED TRUE)
+set(manual_aclnn_src
+    ${CMAKE_CURRENT_SOURCE_DIR}/op_api/aclnn_gelu_v2.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/op_api/gelu_v2.cpp
+)
 npu_op_library(cust_opapi ACLNN
-    ${autogen_aclnn_src}
+    ${manual_aclnn_src}
+)
+set_target_properties(cust_opapi PROPERTIES
+    CXX_STANDARD 17
+    CXX_STANDARD_REQUIRED ON
+    CXX_EXTENSIONS OFF
+)
+
+set(cann_package_root "$ENV{ASCEND_HOME_PATH}")
+if(NOT cann_package_root AND DEFINED ASCEND_CANN_PACKAGE_PATH)
+    set(cann_package_root "${ASCEND_CANN_PACKAGE_PATH}")
+endif()
+
+target_include_directories(cust_opapi PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/op_api
+    ${cann_package_root}/aarch64-linux/include
+    ${cann_package_root}/aarch64-linux/include/aclnn
+    ${cann_package_root}/aarch64-linux/include/aclnnop
+    ${cann_package_root}/aarch64-linux/pkg_inc
 )
 
 npu_op_package_add(${package_name}

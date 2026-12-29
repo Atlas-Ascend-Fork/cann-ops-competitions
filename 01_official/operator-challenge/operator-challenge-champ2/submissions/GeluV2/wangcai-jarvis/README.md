@@ -8,7 +8,7 @@
 
 ```bash
 cd 01_official/operator-challenge/submissions/GeluV2/wangcai-jarvis
-ASCEND_HOME_PATH=/usr/local/Ascend/ascend-toolkit/8.3.RC1 ./build.sh
+ASCEND_HOME_PATH=/usr/local/Ascend/cann-8.5.0 ./build.sh
 ```
 
 `build.sh` 会在构建前打印实际解析到的工具路径：
@@ -24,10 +24,10 @@ ASCEND_HOME_PATH=/usr/local/Ascend/ascend-toolkit/8.3.RC1 ./build.sh
 build_out/custom_opp_openEuler_aarch64.run
 ```
 
-当前 A3 验证机上，`/usr/local/Ascend/ascend-toolkit/latest` 可能指向比已验证链路更新的 CANN 版本。为避免 Python/TBE/编译器路径混用，`build.sh` 默认优先使用已验证的：
+当前正式验证工具链为：
 
 ```text
-/usr/local/Ascend/ascend-toolkit/8.3.RC1
+/usr/local/Ascend/cann-8.5.0
 ```
 
 脚本会在 `set_env.sh` 后过滤冲突的 Ascend 路径，并显式前置所选 CANN 的 `PATH`、`PYTHONPATH` 和 `LD_LIBRARY_PATH`。如果需要强制使用机器当前 `latest` 工具链，可执行：
@@ -42,9 +42,12 @@ ASCEND_HOME_PATH=/usr/local/Ascend/ascend-toolkit/latest ./build.sh
 - 输入：`x`，格式 `ND`
 - 输出：`y`，shape 和 dtype 与 `x` 一致
 - 支持 dtype：FP32、FP16、BF16
-- 默认语义：按 GELU 实现；FP32 小输入使用 `erf` 精确公式，FP32 从 4M 元素起为对齐官方 `aclnnGelu` 公式使用 tanh/exp 快路径，并在公式尾部使用 `Div` 避免 `Reciprocal + Mul` 带来的官方对齐误差；FP16/BF16 使用已通过精度验证的 tanh/exp 快路径
+- 固定语义：FP32、FP16、BF16 及所有 shape 均使用与 CANN 8.5.0
+  `aclnnGelu` V1 对齐的 tanh/logistic 公式；长度分支只改变 core、tile、
+  pipeline depth 和搬运策略，不切换数学公式
 
-正式 OPP kernel 使用运行时 dtype 分发，而不是 Ascend C 模板 dtype 分发。这样可以规避 CANN 8.3 在模板提取时 FP16/BF16 同属 16-bit 类型导致的 key 冲突问题。
+正式 OPP kernel 使用运行时 dtype 分发，支持 0-8D、empty、非连续
+input/output，并通过 `aclnnGeluV2GetWorkspaceSize/aclnnGeluV2` 两段式接口调用。
 
 ## 已验证产物
 
@@ -58,26 +61,27 @@ build_out/op_kernel/ascendc_kernels/binary/ascend910_93/gelu_v2/*.o
 build_out/op_kernel/ascendc_kernels/binary/ascend910_93/gelu_v2/*.json
 ```
 
-包已在远端 A3/910C 环境中临时安装到 `/tmp/gelu_v2_custom_opp`，并通过独立 ACLNN smoke 测试：
-
-```text
-workspace_size=0
-max_abs_error=2.38419e-07
-GeluV2 ACLNN smoke PASS
-```
-
-性能与精度验证记录见 `VALIDATION_REPORT.md`。当前证据显示：
+当前包已在远端 A3/910C 环境完成独立安装和 ACLNN 验证。历史性能与精度
+实验见 `VALIDATION_REPORT.md`，当前有效结论如下：
 
 - small/tiny shape 已使用 1024/4096 tile 收敛 kernel 内部开销；
 - FP16 从 4M 元素起使用 8192 tile，BF16 从 1M 元素起使用 7168 tile；
 - 4M 与 67M 低精度场景已有 formal ACLNN official-vs-custom 三轮 sweep 证据；
-- FP32 大输入已启用 tanh/exp fast path，并采用分段策略：`4M+` 使用 `Div` 对齐官方输出，`32M+` 额外启用分段限核；其中 `32M-48M` 使用 32 核，`48M-64M` 使用 40 核，`64M+` 使用 32 核。最终 A3 复验中，FP32 `4M/8M/16M/32M/50M/67M` median 耗时均优于官方 `aclnnGelu`，`max_abs_diff` 为 `2.38419e-07`；
-- 官方 `aclnnGeluGetWorkspaceSize` 的 `561103` 问题已定位为 CANN/OPP 路径混用；固定 `ASCEND_OPP_PATH=/usr/local/Ascend/ascend-toolkit/8.3.RC1/opp` 后 official 对照可跑。
-
-`operators/gelu_v2/` 下的 direct-invoke prototype 仍作为 PyTorch 同输入对照、精度测试和 `msprof` 分析的辅助验证工程。
-
-更大范围的 formal ACLNN 覆盖可使用：
-
-```bash
-operators/gelu_v2/run_formal_aclnn_sweep.sh
-```
+- CANN 8.5.0 clean build 成功，Round 7 baseline 包 SHA-256 为
+  `39ae639a3607e57c2557034b958b4afa8b36adb543be1ed2587b4af64b83b1d3`；
+- ACLNN 契约矩阵 `231/231` 通过，覆盖 FP32/FP16/BF16、0-8D、empty、
+  非连续 input/output、custom-first/official-first、确定性和 200M 输入；
+- official/custom 各 100 次 bitwise 确定性检查均为运行失败 0、
+  mismatch 0，最低有效位翻转负向自测通过；
+- 双门精度一次性 `174/174` 通过；FP32、FP16、BF16 的执行状态、
+  official gate 和 tanh gate 均为 `58/58`，无恢复执行；
+- Round 6 三轮性能筛查共 216 次配对执行且失败 0，中位数领先数为 FP32
+  `5/24`、FP16 `12/24`、BF16 `9/24`；三轮全胜分别为 `0/24`、
+  `7/24`、`6/24`，尚未达到 11 轮正式口径或 72/72
+  全 shape 稳定领先硬目标；
+- 连续 input/output ACLNN 直通快路仅接受 dense 且 storage/view shape
+  一致的 Tensor；dense prefix、offset 及其他 view 走
+  `Contiguous -> WangcaiGeluV2 -> ViewCopy`，上述路径已通过构建、
+  契约、guard 和精度回归；
+- 固定 full-tile、Newton reciprocal 和 tile=9600 候选均未通过筛选并已回退；
+  正式源码不保留这些实验参数。

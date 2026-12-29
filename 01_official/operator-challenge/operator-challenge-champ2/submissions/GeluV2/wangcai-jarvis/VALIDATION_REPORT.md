@@ -1,8 +1,23 @@
 # GeluV2 wangcai-jarvis 验证报告
 
-## 当前状态
+## 当前有效结论
 
-本提交目前有两层已验证产物：
+- CANN 8.5.0、A3/910C clean build：PASS。
+- ACLNN 契约：`231/231 PASS`，覆盖三个 dtype、0-8D、empty、非连续
+  input/output、双执行顺序、确定性和 200M 输入。
+- 双门精度：`174/174 PASS`，同时通过系统 `aclnnGelu` 和固定 tanh golden。
+- official/custom 各 100 次 bitwise 确定性检查：运行失败 0、mismatch 0。
+- 三轮性能筛查中，中位数领先数为 FP32 `5/24`、FP16 `12/24`、BF16
+  `9/24`；尚未达到 72/72 全 shape 稳定领先目标。
+
+> **历史归档说明（2026-07-23）**：下文记录 CANN 8.3.RC1 早期候选，
+> 包含已经废弃的 exact-erf、按 shape 切公式及旧性能结论，不代表当前实现。
+> 当前实现固定为 CANN 8.5.0 V1 tanh 语义，以上述“当前有效结论”和
+> 本提交源码为准。
+
+## 历史状态
+
+本文归档的早期提交曾使用两层验证产物：
 
 1. `operators/gelu_v2/`：direct-invoke Ascend C prototype，用于精度测试、性能测试，以及与官方 PyTorch/CANN GELU 基线做 `msprof` 对比。
 2. `01_official/operator-challenge/submissions/GeluV2/wangcai-jarvis/`：正式参赛用 OPP/custom-op 打包目录。

@@ -5,8 +5,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "${SCRIPT_DIR}"
 
 if [ -z "${ASCEND_HOME_PATH:-}" ]; then
-  if [ -d /usr/local/Ascend/ascend-toolkit/8.3.RC1 ]; then
-    export ASCEND_HOME_PATH=/usr/local/Ascend/ascend-toolkit/8.3.RC1
+  if [ -d /usr/local/Ascend/cann-8.5.0 ]; then
+    export ASCEND_HOME_PATH=/usr/local/Ascend/cann-8.5.0
   else
     export ASCEND_HOME_PATH=/usr/local/Ascend/ascend-toolkit/latest
   fi
@@ -124,7 +124,12 @@ echo "[GeluV2] msprof=$(command -v msprof || true)"
 echo "[GeluV2] ccec=$(command -v ccec || true)"
 
 ASC_DIR_DEFAULT="${ASCEND_HOME_PATH}/aarch64-linux/tikcpp/ascendc_kernel_cmake"
-cmake --preset release -DASC_DIR="${ASC_DIR:-${ASC_DIR_DEFAULT}}"
+cmake --preset release \
+  -DASC_DIR="${ASC_DIR:-${ASC_DIR_DEFAULT}}" \
+  -DGELU_V2_FP32_ULTRA_CORE_CAP="${GELU_V2_FP32_ULTRA_CORE_CAP:-32}" \
+  -DGELU_V2_FP32_4M_SINGLE_BUFFER="${GELU_V2_FP32_4M_SINGLE_BUFFER:-0}" \
+  -DGELU_V2_FP32_4M_TILE="${GELU_V2_FP32_4M_TILE:-7168}" \
+  -DGELU_V2_FP32_SMALL_CORE_NUM="${GELU_V2_FP32_SMALL_CORE_NUM:-0}"
 cmake --build --preset release
 cmake --build "${SCRIPT_DIR}/build_out" --target binary -j "${BUILD_JOBS:-8}"
 cmake --build "${SCRIPT_DIR}/build_out" --target package -j "${BUILD_JOBS:-8}"
